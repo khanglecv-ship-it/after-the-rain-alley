@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After the Rain — Alley at Dusk</title>
+<meta name="claude:search" content="A real-time 3D first-person walk through a narrow Japanese residential alley just after rain at dusk. Walk with WASD or an on-screen joystick and look around wet asphalt, puddle reflections, power lines, streetlights and glowing thunderclouds. A photoreal Three.js walking simulator scene.">
+<meta name="description" content="A real-time first-person walk through a wet Japanese alley at dusk (Three.js).">
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #07080b; overflow: hidden; color: #e9e4da; font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+  #app canvas { display: block; }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 70%, #1b1f2c 0%, #07080b 70%); transition: opacity .8s ease; z-index: 5; }
+  #loading.done { opacity: 0; pointer-events: none; }
+  #loading .box { width: min(420px, 80vw); text-align: center; }
+  #loading h1 { font-weight: 300; letter-spacing: .18em; font-size: 20px; margin: 0 0 6px; }
+  #loading .sub { opacity: .55; font-size: 12px; letter-spacing: .1em; margin-bottom: 22px; }
+  #track { height: 2px; background: #ffffff1a; overflow: hidden; }
+  #bar { height: 100%; width: 0; background: linear-gradient(90deg, #ffb46b, #c8b6ff); transition: width .3s ease; }
+  #status { margin-top: 10px; font-size: 12px; opacity: .7; min-height: 1.4em; }
+  #hint { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: #00000066; backdrop-filter: blur(6px); padding: 9px 16px; border-radius: 6px; font-size: 13px; letter-spacing: .03em; z-index: 4; transition: opacity .4s; }
+  #hint.hidden { opacity: 0; pointer-events: none; }
+  #hint b { color: #ffd2a0; font-weight: 600; }
+  #stick { position: fixed; left: 28px; bottom: 34px; width: 120px; height: 120px; border-radius: 50%; background: #ffffff14; border: 1px solid #ffffff40; z-index: 6; touch-action: none; display: grid; place-items: center; }
+  #knob { width: 52px; height: 52px; border-radius: 50%; background: #ffffff55; pointer-events: none; }
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #debug { position: fixed; right: 8px; top: 8px; font: 11px ui-monospace, Consolas, monospace; opacity: .75; z-index: 4; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="loading"><div class="box">
+  <h1>AFTER THE RAIN</h1>
+  <div class="sub">a residential alley at dusk</div>
+  <div id="track"><div id="bar"></div></div>
+  <div id="status">Starting…</div>
+</div></div>
+<div id="hint"><b>Click</b> to walk (or <b>drag</b> to look) &nbsp;·&nbsp; <b>WASD</b> move &nbsp;·&nbsp; <b>←/→</b> turn &nbsp;·&nbsp; <b>Shift</b> jog &nbsp;·&nbsp; <b>Esc</b> release mouse</div>
+<div id="debug"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
